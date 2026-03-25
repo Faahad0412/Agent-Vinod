@@ -1,0 +1,5 @@
+{
+  "name": "Agent Vinod",
+  "description": "A team chatbot that answers client questions based on your custom knowledge base.",
+  "requestFramePermissions": []
+}

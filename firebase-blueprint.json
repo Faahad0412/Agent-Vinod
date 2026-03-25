@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "KnowledgeItem": {
+      "title": "Knowledge Item",
+      "description": "A piece of information used by Agent Vinod to answer questions.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Short title or question." },
+        "content": { "type": "string", "description": "The detailed answer or information." },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "authorUid": { "type": "string" },
+        "source": { "type": "string", "enum": ["manual", "chat_analysis", "user_interaction"] },
+        "sourceDetail": { "type": "string" }
+      },
+      "required": ["title", "content", "authorUid"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in a chat conversation with Agent Vinod.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" }
+      },
+      "required": ["text", "role", "timestamp", "userId"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about a registered user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status"]
+    },
+    "ChatSession": {
+      "title": "Chat Session",
+      "description": "A collection of messages in a conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "isPinned": { "type": "boolean" }
+      },
+      "required": ["id", "title", "userId"]
+    }
+  },
+  "firestore": {
+    "knowledge": {
+      "schema": "KnowledgeItem",
+      "description": "Shared knowledge base for the team."
+    },
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile information."
+    },
+    "users/{userId}/sessions": {
+      "schema": "ChatSession",
+      "description": "List of chat sessions for a user."
+    },
+    "users/{userId}/sessions/{sessionId}/messages": {
+      "schema": "ChatMessage",
+      "description": "Messages within a specific chat session."
+    },
+    "global_chat_logs": {
+      "schema": "ChatMessage",
+      "description": "Aggregated chat logs for admin monitoring."
+    }
+  }
+}
